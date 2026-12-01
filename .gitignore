@@ -1,10 +1,38 @@
+# macOS / exFAT drive files
 ._*
 .DS_Store
-node_modules/
-.next/
-.env
-.env*.local
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# testing
+/coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.cache/
+
+# next.js
+/.next/
+/out/
+/build
+
+# misc
+*.pem
+npm-debug.log*
+
+# env files: never commit real secrets
+.env*
+!.env.example
+
+# vercel
 .vercel
-coverage/
-playwright-report/
-test-results/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# superpowers working files
+/.superpowers/
