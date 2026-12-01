@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // macOS hidden files on the exFAT drive
+    "**/._*",
+    "playwright-report/**",
+    "test-results/**",
   ]),
 ]);
 
