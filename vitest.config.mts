@@ -1,3 +1,4 @@
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 import tsconfigPaths from "vite-tsconfig-paths";
 
@@ -18,6 +19,8 @@ export default defineConfig({
         extends: true,
         test: {
           name: "db",
+          // Reads .env.local so the tests can reach the dev Supabase project.
+          env: loadEnv("development", process.cwd(), ""),
           environment: "node",
           include: ["tests/db/**/*.test.ts"],
           exclude: ["**/._*", "**/node_modules/**"],
