@@ -173,7 +173,7 @@ Tests run with RLS enabled on every table and **no policies yet**, using the adm
   - `employees`: select → any authenticated; insert/update/delete → `is_hr_admin()`.
   - `employee_employment`, `emergency_contacts`: select → self or `is_in_my_team` or HR. `employee_employment` write → HR. `emergency_contacts` insert/update/delete → self or HR.
   - `employee_personal`: select/update → self or HR; insert/delete → HR.
-  - `employee_government_ids`: **no select policy**; insert/update → HR.
+  - `employee_government_ids`: **no select policy**; insert → HR. Updates go through `hr_set_government_ids(target, sss, philhealth, pagibig, tin_no)` (security definer, HR only), because Postgres applies SELECT policies to the rows an UPDATE finds, so a plain UPDATE with no select policy changes 0 rows.
   - `user_roles`: select → own row or HR; write → HR.
   - `departments`: select → authenticated; write → HR.
   - `audit_log`: select → HR; no write policies.
