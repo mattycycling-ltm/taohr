@@ -18,6 +18,18 @@ export default defineConfig({
       {
         extends: true,
         test: {
+          name: "sql",
+          // Runs the migrations on an in-process Postgres (PGlite). No network, no Supabase project.
+          environment: "node",
+          include: ["tests/sql/**/*.test.ts"],
+          exclude: ["**/._*", "**/node_modules/**"],
+          testTimeout: 30_000,
+          hookTimeout: 60_000,
+        },
+      },
+      {
+        extends: true,
+        test: {
           name: "db",
           // Reads .env.local so the tests can reach the dev Supabase project.
           env: loadEnv("development", process.cwd(), ""),

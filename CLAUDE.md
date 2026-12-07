@@ -19,6 +19,7 @@ Design: `docs/superpowers/specs/` · Plans: `docs/superpowers/plans/`
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Generate Next.js route types, then `tsc --noEmit` |
 | `npm run test:unit` | Vitest unit tests (`src/**/*.test.ts`), no network |
+| `npm run test:sql` | Migration, permission and audit tests on an in-process Postgres (PGlite), no network |
 | `npm run test:db` | Permission and database tests against the dev Supabase project |
 | `npm run test:e2e` | Playwright end-to-end tests (builds and serves on port 3100) |
 | `npm run build` | Production build |
