@@ -15,7 +15,7 @@ const payload = (overrides: Record<string, unknown> = {}) => ({
   employee: {
     first_name: "Liza",
     last_name: "Mercado",
-    job_title: "Customer Service Agent",
+    job_title: "Customer Service Representative",
     department_id: SEED.operations,
     manager_id: SEED.manager,
     work_email: "liza.mercado@bituin.test",
@@ -45,7 +45,7 @@ describe("audit trail", () => {
     expect(audit[0]).toMatchObject({ action: "update", table_name: "employees" });
     expect(audit[0].actor_user_id).not.toBeNull();
     expect(audit[0].changes).toEqual({
-      old: { job_title: "Customer Service Agent" },
+      old: { job_title: "Customer Service Representative" },
       new: { job_title: "Quality Analyst" },
     });
   });
